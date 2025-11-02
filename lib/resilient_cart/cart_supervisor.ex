@@ -12,8 +12,6 @@ defmodule ResilientCart.CartSupervisor do
   end
 
   def start_cart(cart_id) do
-    IO.puts("=== SUPERVISOR: Iniciando carrinho #{cart_id} ===")
-
     spec = %{
       id: cart_id,
       start: {ResilientCart.CartServer, :start_link, [cart_id]},
@@ -21,8 +19,6 @@ defmodule ResilientCart.CartSupervisor do
     }
 
     result = Supervisor.start_child(__MODULE__, spec)
-
-    IO.puts("=== SUPERVISOR: Resultado: #{inspect(result)} ===")
 
     result
   end
